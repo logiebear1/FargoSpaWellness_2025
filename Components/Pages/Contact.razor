@@ -1,0 +1,57 @@
+﻿@page "/contact"
+@using System.ComponentModel.DataAnnotations
+@using System.ComponentModel.DataAnnotations
+<PageTitle>Contact Us - Fargo Spa & Wellness</PageTitle>
+
+<div class="container py-5">
+    <h1 class="text-center mb-5">Get In Touch</h1>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <h3>Visit Us</h3>
+            <p><strong>Address:</strong> 123 Wellness Way, Fargo, ND 58103</p>
+            <p><strong>Phone:</strong> (701) 555-RELAX</p>
+            <p><strong>Email:</strong> serenity@fargospa.com</p>
+            <p><strong>Hours:</strong> Mon-Sat 9AM-7PM | Sun 10AM-5PM</p>
+        </div>
+        <div class="col-md-6">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3120.202!2d-96.799!3d46.877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52c1f8b%3A0x1234567890abcdef!2sFargo%2C%20ND!5e0!3m2!1sen!2sus!4v1234567890"
+                    width="100%" height="300" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <EditForm Model="@contactModel" OnValidSubmit="@SendInquiry">
+                <DataAnnotationsValidator />
+                <ValidationSummary class="text-danger mb-3" />
+                <div class="row g-3">
+                    <div class="col-md-6"><InputText @bind-Value="contactModel.Name" class="form-control" placeholder="Your Name" /></div>
+                    <div class="col-md-6"><InputText @bind-Value="contactModel.Email" type="email" class="form-control" placeholder="Your Email" /></div>
+                    <div class="col-12"><InputTextArea @bind-Value="contactModel.Message" class="form-control" rows="5" placeholder="Your Message" /></div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-3">Send Message</button>
+            </EditForm>
+            @if (messageSent)
+            {
+                <div class="alert alert-success mt-3">Thanks! We'll reply soon.</div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private ContactModel contactModel = new();
+    private bool messageSent = false;
+
+    private void SendInquiry()
+    {
+        // Mock: In real, email via SendGrid or SMTP
+        messageSent = true;
+    }
+
+    public class ContactModel
+    {
+        [Required] public string Name { get; set; } = string.Empty;
+        [Required, EmailAddress] public string Email { get; set; } = string.Empty;
+        [Required] public string Message { get; set; } = string.Empty;
+    }
+}

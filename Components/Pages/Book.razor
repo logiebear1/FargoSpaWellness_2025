@@ -1,0 +1,129 @@
+﻿@page "/book"
+@using System.ComponentModel.DataAnnotations
+<PageTitle>Book Appointment - Fargo Spa & Wellness</PageTitle>
+
+<div class="container py-5">
+    <h1 class="text-center mb-5">Schedule Your Wellness Journey</h1>
+
+    <EditForm Model="@bookingModel" OnValidSubmit="@HandleValidSubmit" class="row justify-content-center">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="col-md-8 text-danger mb-3" />
+
+        <div class="col-md-8">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Service</label>
+                    <InputSelect @bind-Value="bookingModel.ServiceId" class="form-select">
+                        <option value="">Select Service</option>
+                        <option value="1">Swedish Massage - $99 (60 min)</option>
+                        <option value="2">Deep Tissue - $120 (60 min)</option>
+                        <option value="3">HydraFacial - $150 (45 min)</option>
+                        <option value="4">Vinyasa Yoga - $25 (60 min)</option>
+                        <option value="5">Anti-Aging Facial - $130 (50 min)</option>
+                        <option value="6">Guided Meditation - $15 (30 min)</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => bookingModel.ServiceId)" class="text-danger small" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Date</label>
+                    <InputDate @bind-Value="bookingModel.Date" class="form-control" Min="@DateOnly.FromDateTime(DateTime.Today)" />
+                    <ValidationMessage For="@(() => bookingModel.Date)" class="text-danger small" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Time</label>
+                    <InputSelect @bind-Value="bookingModel.TimeSlot" class="form-select">
+                        <option value="">Select Time</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => bookingModel.TimeSlot)" class="text-danger small" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <InputText @bind-Value="bookingModel.FullName" class="form-control" placeholder="Your Name" />
+                    <ValidationMessage For="@(() => bookingModel.FullName)" class="text-danger small" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <InputText @bind-Value="bookingModel.Email" type="email" class="form-control" placeholder="your@email.com" />
+                    <ValidationMessage For="@(() => bookingModel.Email)" class="text-danger small" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <InputText @bind-Value="bookingModel.Phone" class="form-control" placeholder="(123) 456-7890" />
+                    <ValidationMessage For="@(() => bookingModel.Phone)" class="text-danger small" />
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Special Requests</label>
+                    <InputTextArea @bind-Value="bookingModel.Notes" class="form-control" rows="3" placeholder="Allergies, preferences, etc." />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Confirm & Book</button>
+        </div>
+    </EditForm>
+
+    @if (submissionSuccess)
+    {
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-8">
+                <div class="alert alert-success text-center">
+                    <h4>🎉 Booking Confirmed!</h4>
+                    <p>Thank you, <strong>@bookingModel.FullName</strong>! Your appointment for <em>@GetServiceName(bookingModel.ServiceId)</em> is set for <strong>@bookingModel.Date</strong> at <strong>@bookingModel.TimeSlot</strong>.</p>
+                    <p>Confirmation email sent to @bookingModel.Email. We'll see you soon!</p>
+                    <a href="/" class="btn btn-outline-success">Return Home</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private BookingModel bookingModel = new() { Date = DateOnly.FromDateTime(DateTime.Today.AddDays(1)) };
+    private bool submissionSuccess = false;
+
+    private void HandleValidSubmit()
+    {
+        // In real app: Save to DB via EF Core (per your ERD), send email
+        // For now: Mock success
+        submissionSuccess = true;
+        StateHasChanged(); // .NET 9 server re-render
+    }
+
+    private string GetServiceName(string id) => id switch
+    {
+        "1" => "Swedish Massage",
+        "2" => "Deep Tissue Massage",
+        "3" => "HydraFacial",
+        "4" => "Vinyasa Yoga",
+        "5" => "Anti-Aging Facial",
+        "6" => "Guided Meditation",
+        _ => "Selected Service"
+    };
+
+    public class BookingModel
+    {
+        [Required(ErrorMessage = "Service is required")]
+        public string ServiceId { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Date is required")]
+        public DateOnly Date { get; set; }
+
+        [Required(ErrorMessage = "Time slot is required")]
+        public string TimeSlot { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Full name is required"), StringLength(100)]
+        public string FullName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Email is required"), EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        [Phone(ErrorMessage = "Valid phone number required"), StringLength(20)]
+        public string Phone { get; set; } = string.Empty;
+
+        public string Notes { get; set; } = string.Empty;
+    }
+}

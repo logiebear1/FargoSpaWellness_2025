@@ -1,0 +1,64 @@
+﻿@page "/services"
+<PageTitle>Services - Fargo Spa & Wellness</PageTitle>
+
+<div class="container py-5">
+    <h1 class="text-center mb-5">Explore Our Services</h1>
+
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-4">
+            <select class="form-select" @onchange="FilterChanged">
+                <option value="">All Services</option>
+                <option value="massage">Massages</option>
+                <option value="facial">Facials</option>
+                <option value="wellness">Wellness</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var service in FilteredServices)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="@service.Image" class="card-img-top" alt="@service.Name" style="height: 200px; object-fit: cover;" />
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@service.Name</h5>
+                        <p class="card-text flex-grow-1">@service.Description</p>
+                        <p class="fw-bold fs-5 text-primary mb-3">$@service.Price • @service.Duration min</p>
+                        <a href="/book?service=@service.Id" class="btn btn-primary mt-auto">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<SpaService> AllServices = new()
+    {
+        new() { Id = 1, Name = "Swedish Massage", Category = "massage", Description = "Gentle, flowing strokes for deep relaxation.", Price = 99m, Duration = 60, Image = "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=400" },
+        new() { Id = 2, Name = "Deep Tissue Massage", Category = "massage", Description = "Intense pressure to target chronic tension.", Price = 120m, Duration = 60, Image = "https://images.unsplash.com/photo-1613598961373-75c58f0b9f9a?w=400" },
+        new() { Id = 3, Name = "HydraFacial", Category = "facial", Description = "Multi-step treatment for glowing skin.", Price = 150m, Duration = 45, Image = "https://images.unsplash.com/photo-1556228573-98e36d9b3c1e?w=400" },
+        new() { Id = 4, Name = "Vinyasa Yoga", Category = "wellness", Description = "Dynamic flow to build strength and mindfulness.", Price = 25m, Duration = 60, Image = "https://images.unsplash.com/photo-1544025162-d76694265947?w=400" },
+        new() { Id = 5, Name = "Anti-Aging Facial", Category = "facial", Description = "Boost collagen with advanced serums.", Price = 130m, Duration = 50, Image = "https://images.unsplash.com/photo-1625772299842-7869e1be98a1?w=400" },
+        new() { Id = 6, Name = "Guided Meditation", Category = "wellness", Description = "30-minute session for stress reduction.", Price = 15m, Duration = 30, Image = "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400" }
+    };
+
+    private string selectedCategory = string.Empty;
+    private IEnumerable<SpaService> FilteredServices =>
+        string.IsNullOrEmpty(selectedCategory) ? AllServices : AllServices.Where(s => s.Category == selectedCategory);
+
+    private void FilterChanged(ChangeEventArgs e) =>
+        selectedCategory = e.Value?.ToString() ?? string.Empty;
+
+    public class SpaService
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public decimal Price { get; set; }
+        public int Duration { get; set; }
+        public string Image { get; set; } = string.Empty;
+    }
+}

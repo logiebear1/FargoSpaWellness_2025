@@ -1,0 +1,44 @@
+﻿@page "/login"
+@using System.ComponentModel.DataAnnotations
+<PageTitle>Login - Fargo Spa & Wellness</PageTitle>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="text-center mb-4">Client Login</h2>
+            <EditForm Model="@loginModel" OnValidSubmit="@PerformLogin">
+                <DataAnnotationsValidator />
+                <ValidationSummary class="text-danger" />
+                <InputText @bind-Value="loginModel.Email" class="form-control mb-3" placeholder="Email" />
+                <InputText @bind-Value="loginModel.Password" type="password" class="form-control mb-3" placeholder="Password" />
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </EditForm>
+            <p class="text-center mt-3">New? <a href="/register">Register here</a></p>
+            @if (isLoggedIn)
+            {
+                <div class="alert alert-success mt-3">Welcome back! <a href="/admin">Go to Dashboard</a></div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private LoginModel loginModel = new();
+    private bool isLoggedIn = false;
+
+    private void PerformLogin()
+    {
+        // Mock: Check against hardcoded (real: API call)
+        if (loginModel.Email == "admin@fargospa.com" && loginModel.Password == "spa123")
+        {
+            isLoggedIn = true;
+            // In real: Set auth cookie/session
+        }
+    }
+
+    public class LoginModel
+    {
+        [Required, EmailAddress] public string Email { get; set; } = string.Empty;
+        [Required] public string Password { get; set; } = string.Empty;
+    }
+}

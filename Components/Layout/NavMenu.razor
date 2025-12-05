@@ -1,0 +1,50 @@
+﻿<div class="top-row px-4 bg-white border-bottom">
+    <a class="navbar-brand fw-bold fs-3" href="">🧖‍♀️ Fargo Spa & Wellness</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+</div>
+
+<div class="collapse navbar-collapse" id="navMenu">
+    <ul class="navbar-nav flex-grow-1">
+        <li class="nav-item">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="oi oi-home" aria-hidden="true"></span> Home
+            </NavLink>
+        </li>
+        <li class="nav-item">
+            <NavLink class="nav-link" href="services">
+                <span class="oi oi-list-rich" aria-hidden="true"></span> Services
+            </NavLink>
+        </li>
+        <li class="nav-item">
+            <NavLink class="nav-link" href="book">
+                <span class="oi oi-calendar" aria-hidden="true"></span> Book Appointment
+            </NavLink>
+        </li>
+        <li class="nav-item">
+            <NavLink class="nav-link" href="testimonials">
+                <span class="oi oi-comment-square" aria-hidden="true"></span> Testimonials
+            </NavLink>
+        </li>
+        <li class="nav-item">
+            <NavLink class="nav-link" href="contact">
+                <span class="oi oi-map-marker" aria-hidden="true"></span> Contact
+            </NavLink>
+        </li>
+        <li class="nav-item">
+            <AuthorizeView>
+                <Authorized>
+                    <NavLink class="nav-link text-warning" href="admin">
+                        <span class="oi oi-wrench" aria-hidden="true"></span> Admin Dashboard
+                    </NavLink>
+                </Authorized>
+            </AuthorizeView>
+        </li>
+    </ul>
+</div>
+
+@code {
+    // .NET 9 server interactivity handles toggles
+}
+
